@@ -1,0 +1,11 @@
+{
+  "packageManager": "pnpm@11.8.0",
+  "scripts": {
+    "check:env": "bash scripts/check-environment.sh",
+    "check:local-discovery": "node scripts/local-discovery-status.mjs --max-age-minutes 130",
+    "collect:antpool-pow": "bash scripts/run-antpool-pow-discovery.sh",
+    "check:production-goal": "node scripts/production-goal-acceptance.mjs --max-age-minutes 130",
+    "test": "bash scripts/test-check-environment.sh && node --test scripts/*.test.mjs && pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build"
+  }
+}

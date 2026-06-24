@@ -1,0 +1,26 @@
+[Unit]
+Description=Crypto Radar Web
+After=network-online.target crypto-radar-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/crypto-radar/apps/web
+EnvironmentFile=/etc/crypto-radar/crypto-radar-runtime.env
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/bin/bash -lc 'exec node node_modules/next/dist/bin/next start --hostname "${WEB_HOST:-0.0.0.0}" --port "${WEB_PORT:-3000}"'
+Restart=always
+RestartSec=5
+User=crypto-radar
+Group=crypto-radar
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/crypto-radar/.next-cache /opt/crypto-radar/logs
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

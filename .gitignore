@@ -1,0 +1,51 @@
+# 系统文件
+.DS_Store
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# 本地运行产物
+logs/
+tmp/
+storage/
+runs/
+screenshots/
+snapshots/
+apps/web/public/deployment.json
+
+# Codex / 自动化执行产物
+.codex/
+
+# 本地浏览器与采集状态
+storage/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# 效果图、截图和视觉回归产物
+design/effects/**/*.png
+design/implementation-screenshots/
+design/reference-screenshots/
+*.png
+*.jpg
+*.jpeg

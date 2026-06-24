@@ -1,0 +1,7 @@
+SHOW GRANTS FOR 'crypto_radar_app'@'${APP_HOST}';
+SHOW GRANTS FOR 'crypto_radar_migrator'@'${APP_HOST}';
+
+SELECT user, host, plugin, account_locked
+FROM mysql.user
+WHERE user = 'root'
+ORDER BY host;
